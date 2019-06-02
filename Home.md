@@ -1,10 +1,129 @@
-# 関数
+# robot.(hear|respond|topic|catchAll)
+**bot consoleでそれぞれの権限が必要になります**
+
+```js
+robot.hear(/regexp/, res => {});
+```
+
+## `robot.hear`
+チャンネルやダイレクトメッセージのメッセージを受信します
+### `res`
+```json
+{
+  "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
+  "message": /* BotConsoleのイベントリファレンスと同様 */,
+  "embedded": /* BotConsoleのイベントリファレンスと同様 */,
+  "createdAt": /* BotConsoleのイベントリファレンスと同様 */,
+  "updatedAt": /* BotConsoleのイベントリファレンスと同様 */
+}
+```
+`res.text`は`!{}`などが入っていない文字列になっていたり、`res.rawText`は`!{}`が入っている文字列になっていたりするので、上記のプロパティを利用することを推奨します
+
+## `robot.respond`
+チャンネルやダイレクトメッセージのリプライを受信します(`@botName`が冒頭についているメッセージ)
+### `res`
+`robot.hear`と同様
+
+## `robot.topic`
+トピックの変更を受信します
+### `res`
+```json
+{
+  "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
+  "channel": /* BotConsoleのイベントリファレンスと同様 */,
+  "topic": /* BotConsoleのイベントリファレンスと同様 */,
+  "updater": /* BotConsoleのイベントリファレンスと同様 */
+}
+```
+
+## `robot.catchAll`
+チャンネルの作成、ユーザーの作成を受信します
+### `res`
+#### チャンネル作成時
+```json
+{
+  "type": "ChannelCreated",
+  "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
+  "channel": /* BotConsoleのイベントリファレンスと同様 */
+}
+```
+#### ユーザー作成時
+```json
+{
+  "type": "UserCreated",
+  "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
+  "userData": /* BotConsoleのイベントリファレンスのuserと同様 */
+}
+```
+`res.user`を参照すると`room: {type: none}`が含まれています  
+(特に弊害はないと思いますが)  
+
+
+# コールバック関数の引数
 ```js
 robot.hear(/regexp/, res => {
   /* ここで使えるもの */
 });
 ```
 
-## `this.send(data, message)` `res.send(message)`
+## `this.send(data, ...message)` `res.send(...message)`
+`res.send(...message)`の場合、メッセージを受け取ったチャンネルで返信します  
+`this.send(data, ...message)`の場合は`data`で送信先を指定できます  
 
-以下執筆中
+### `data`
+`{ channelID: "channelID" }`または`{ userID: "userID" }`と指定できます  
+`userID`の場合はダイレクトメッセージになります  
+
+### `message`
+`message`に文字列を入れた場合は、そのメッセージを送信します  
+`{type: "stamp", name: "stamp_name"}`のように入れた場合は、受け取ったメッセージにスタンプをつけます  
+
+### 例
+```js
+robot.hear(/^ping$/, res => {
+  res.send(
+    "pong", {
+      type: "stamp",
+      name: "thumbsup"
+    }, {
+      type: "stamp",
+      name: "thumbsup"
+    },
+    "popong"
+  );
+});
+```
+この場合、`ping`と受け取ったときにその`ping`メッセージに`thumbsup`スタンプを二つつけ、  
+さらにそのチャンネルに
+```
+ping
+popong
+```
+とメッセージを送信します  
+
+## `this.reply(data, ...message)` `res.reply(...message)`
+`this.send(data, ...message)` `res.send(...message)`と同様ですが、  
+送信メッセージの前に受信したメッセージの送信者へのメンションをつけます  
+(`@user`から来た場合は`@user hoge`のように)  
+### 例
+```js
+robot.hear(/^hoge$/, res => {
+  this.reply({ userID: res.user.id }, "fuga");
+});
+```
+この場合、`hoge`と受け取ったときにその`hoge`メッセージの送信者のダイレクトメッセージに`@[senderName] fuga`と送信します
+
+## `this.topic(data, ...message)` `res.topic(...message)`
+チャンネルのトピックを変更します
+### 例
+```js
+robot.respond(/^topic\s(.+)$/, res => {
+  res.topic(res.match[1], "hogera");
+});
+```
+この場合、`topic topic-name`と受け取ったときそのチャンネルのトピックを
+```
+topic-name
+hogera
+```
+に変更します
