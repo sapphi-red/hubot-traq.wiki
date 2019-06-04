@@ -7,7 +7,7 @@ robot.hear(/regexp/, res => {});
 
 ## `robot.hear`
 チャンネルやダイレクトメッセージのメッセージを受信します
-### `res`
+### `res.message`
 ```json
 {
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
@@ -19,14 +19,17 @@ robot.hear(/regexp/, res => {});
 ```
 `res.text`は`!{}`などが入っていない文字列になっていたり、`res.rawText`は`!{}`が入っている文字列になっていたりするので、上記のプロパティを利用することを推奨します
 
+**注意** `message`をとるときは`res.message`ではなく、`res.message.message`のように重複する  
+(`eventTime`などは`res.message.eventTime`)
+
 ## `robot.respond`
 チャンネルやダイレクトメッセージのリプライを受信します(`@botName`が冒頭についているメッセージ)
-### `res`
+### `res.message`
 `robot.hear`と同様
 
 ## `robot.topic`
 トピックの変更を受信します
-### `res`
+### `res.message`
 ```json
 {
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
@@ -38,7 +41,7 @@ robot.hear(/regexp/, res => {});
 
 ## `robot.catchAll`
 チャンネルの作成、ユーザーの作成を受信します
-### `res`
+### `res.message`
 #### チャンネル作成時
 ```json
 {
