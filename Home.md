@@ -76,7 +76,8 @@ robot.hear(/regexp/, res => {
 
 ### `message`
 `message`に文字列を入れた場合は、そのメッセージを送信します  
-`{type: "stamp", name: "stamp_name"}`のように入れた場合は、受け取ったメッセージにスタンプをつけます  
+`{type: "stamp", name: "stamp_name"}`のように入れた場合は、受け取ったメッセージにスタンプをつけます 
+`stamp_name`に別名は利用できません(traQ内でスタンプをホバーしたときに出る文字列が利用できます)   
 
 ### 例
 ```js
