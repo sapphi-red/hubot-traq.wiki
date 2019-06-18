@@ -60,6 +60,19 @@ robot.hear(/regexp/, res => {});
 ```
 `res.user`を参照すると`room: {type: none}`が含まれています  
 (特に弊害はないと思いますが)  
+#### スタンプ作成時
+```json
+{
+  "type": "StampCreated",
+  "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
+  "id": /* BotConsoleのイベントリファレンスと同様 */,
+  "name": /* BotConsoleのイベントリファレンスと同様 */,
+  "fileId": /* BotConsoleのイベントリファレンスと同様 */,
+  "creator": /* BotConsoleのイベントリファレンスと同様 */
+}
+```
+`res.user`を参照すると`room: {type: none}`が含まれています  
+(特に弊害はないと思いますが)  
 
 
 # コールバック関数の引数
