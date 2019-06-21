@@ -23,7 +23,8 @@ robot.hear(/regexp/, res => {});
 (`eventTime`などは`res.message.eventTime`)
 
 ## `robot.respond`
-チャンネルやダイレクトメッセージのリプライを受信します(`@botName`が冒頭についているメッセージ)
+チャンネルやダイレクトメッセージのリプライを受信します(`@botName`が冒頭についているメッセージ)  
+hubotの仕様で正規表現で`^`は使用できません
 ### `res.message`
 `robot.hear`と同様
 
