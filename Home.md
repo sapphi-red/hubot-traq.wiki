@@ -1,5 +1,7 @@
+**メッセージなどのイベントを受け取るにはbot consoleでそれぞれの権限が必要になります**
+**また、botがそのチャンネルに参加していないとイベントは受け取れません**
+
 # robot.(hear|respond|topic|catchAll)
-**bot consoleでそれぞれの権限が必要になります**
 
 ```js
 robot.hear(/regexp/, res => {});
