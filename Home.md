@@ -97,6 +97,7 @@ robot.hear(/regexp/, res => {
 `message`に文字列を入れた場合は、そのメッセージを送信します  
 `{type: "stamp", name: "stamp_name"}`のように入れた場合は、受け取ったメッセージにスタンプをつけます 
 `stamp_name`に別名は利用できません(traQ内でスタンプをホバーしたときに出る文字列が利用できます)   
+一つ呼び出しに含まれるスタンプの送信順番は保障されます(詳しくは例を見てください)  
 
 ### 例
 ```js
@@ -107,19 +108,38 @@ robot.hear(/^ping$/, res => {
       name: "thumbsup"
     }, {
       type: "stamp",
-      name: "thumbsup"
+      name: "naruhodo"
     },
     "popong"
   );
 });
 ```
-この場合、`ping`と受け取ったときにその`ping`メッセージに`thumbsup`スタンプを二つつけ、  
+この場合、`ping`と受け取ったときにその`ping`メッセージに`thumbsup`スタンプ、`naruhodo`スタンプを順番におします    
 さらにそのチャンネルに
 ```
 ping
 popong
 ```
 とメッセージを送信します  
+
+```
+robot.hear(/^foo$/, res => {
+  res.send(
+    {
+      type: "stamp",
+      name: "thumbsup"
+    }
+  );
+  res.send(
+    {
+      type: "stamp",
+      name: "naruhodo"
+    }
+  );
+});
+```
+こうした場合は`thumbsup`スタンプと`naruhodo`スタンプの順番は保障されません  
+ちなみに`res.send()`は`Promise`を返さないので`then`や`await`はできません  
 
 ## `this.reply(data, ...message)` `res.reply(...message)`
 `this.send(data, ...message)` `res.send(...message)`と同様ですが、  
