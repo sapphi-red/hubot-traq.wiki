@@ -108,13 +108,14 @@ robot.hear(/^ping$/, res => {
       name: "thumbsup"
     }, {
       type: "stamp",
-      name: "naruhodo"
+      name: "naruhodo",
+      count: 3
     },
     "popong"
   );
 });
 ```
-この場合、`ping`と受け取ったときにその`ping`メッセージに`thumbsup`スタンプ、`naruhodo`スタンプを順番におします    
+この場合、`ping`と受け取ったときにその`ping`メッセージに`thumbsup`スタンプ、`naruhodo`スタンプ(3つ)を順番におします    
 さらにそのチャンネルに
 ```
 ping
