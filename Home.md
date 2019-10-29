@@ -123,7 +123,7 @@ popong
 ```
 とメッセージを送信します  
 
-```
+```js
 robot.hear(/^foo$/, res => {
   res.send(
     {
