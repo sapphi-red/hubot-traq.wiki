@@ -85,9 +85,9 @@ robot.hear(/regexp/, res => {
 });
 ```
 
-## `this.send(data, ...message)` `res.send(...message)`
+## `robot.send(data, ...message)` `res.send(...message)`
 `res.send(...message)`の場合、メッセージを受け取ったチャンネルで返信します  
-`this.send(data, ...message)`の場合は`data`で送信先を指定できます  
+`robot.send(data, ...message)`の場合は`data`で送信先を指定できます  
 
 ### `data`
 `{ channelID: "channelID" }`または`{ userID: "userID" }`と指定できます  
@@ -142,19 +142,19 @@ robot.hear(/^foo$/, res => {
 こうした場合は`thumbsup`スタンプと`naruhodo`スタンプの順番は保障されません  
 ちなみに`res.send()`は`Promise`を返さないので`then`や`await`はできません  
 
-## `this.reply(data, ...message)` `res.reply(...message)`
-`this.send(data, ...message)` `res.send(...message)`と同様ですが、  
+## `robot.reply(data, ...message)` `res.reply(...message)`
+`robot.send(data, ...message)` `res.send(...message)`と同様ですが、  
 送信メッセージの前に受信したメッセージの送信者へのメンションをつけます  
 (`@user`から来た場合は`@user hoge`のように)  
 ### 例
 ```js
 robot.hear(/^hoge$/, res => {
-  this.reply({ userID: res.user.id }, "fuga");
+  robot.reply({ userID: res.user.id }, "fuga");
 });
 ```
 この場合、`hoge`と受け取ったときにその`hoge`メッセージの送信者のダイレクトメッセージに`@[senderName] fuga`と送信します
 
-## `this.topic(data, ...message)` `res.topic(...message)`
+## `robot.topic(data, ...message)` `res.topic(...message)`
 チャンネルのトピックを変更します
 ### 例
 ```js
