@@ -62,7 +62,7 @@ hubotの仕様で正規表現で`^`は使用できません
 }
 ```
 `res.user`を参照すると`room: {type: none}`が含まれています  
-(特に弊害はないと思いますが)  
+
 #### スタンプ作成時
 ```json
 {
@@ -75,8 +75,48 @@ hubotの仕様で正規表現で`^`は使用できません
 }
 ```
 `res.user`を参照すると`room: {type: none}`が含まれています  
-(特に弊害はないと思いますが)  
 
+#### BOTにタグが追加された時
+```json
+{
+  "type": "TagAdded",
+  "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
+  "tagId": /* BotConsoleのイベントリファレンスと同様 */,
+  "tag": /* BotConsoleのイベントリファレンスと同様 */
+}
+```
+`res.user`を参照するとダミーユーザーが含まれています  
+
+#### BOTにタグが削除された時
+```json
+{
+  "type": "TagRemoved",
+  "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
+  "tagId": /* BotConsoleのイベントリファレンスと同様 */,
+  "tag": /* BotConsoleのイベントリファレンスと同様 */
+}
+```
+`res.user`を参照するとダミーユーザーが含まれています  
+
+#### BOTがチャンネルに参加した時
+```json
+{
+  "type": "Joined",
+  "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
+  "channel": /* BotConsoleのイベントリファレンスと同様 */
+}
+```
+`res.user`を参照するとダミーユーザーが含まれています  
+
+#### BOTがチャンネルから退出した時
+```json
+{
+  "type": "Left",
+  "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
+  "channel": /* BotConsoleのイベントリファレンスと同様 */
+}
+```
+`res.user`を参照するとダミーユーザーが含まれています  
 
 # コールバック関数の引数
 ```js
