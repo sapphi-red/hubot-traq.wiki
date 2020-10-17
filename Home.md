@@ -43,7 +43,7 @@ hubotの仕様で正規表現で`^`は使用できません
 ```
 
 ## `robot.catchAll`
-チャンネルの作成、ユーザーの作成を受信します
+チャンネルの作成、ユーザーの作成などを受信します
 ### `res.message`
 #### チャンネル作成時
 ```json
@@ -114,6 +114,16 @@ hubotの仕様で正規表現で`^`は使用できません
   "type": "Left",
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
   "channel": /* BotConsoleのイベントリファレンスと同様 */
+}
+```
+`res.user`を参照するとダミーユーザーが含まれています  
+
+#### BOTが投稿したメッセージに押されているスタンプが変化した時
+```json
+{
+  "type": "BotMessageStampsUpdated",
+  "messageId": /* BotConsoleのイベントリファレンスと同様 */,
+  "stamps": /* BotConsoleのイベントリファレンスと同様 */
 }
 ```
 `res.user`を参照するとダミーユーザーが含まれています  
