@@ -123,9 +123,11 @@ hubotの仕様で正規表現で`^`は使用できません
 {
   "type": "BotMessageStampsUpdated",
   "messageId": /* BotConsoleのイベントリファレンスと同様 */,
-  "stamps": /* BotConsoleのイベントリファレンスと同様 */
+  "stamps": /* BotConsoleのイベントリファレンスと同様 + α */
 }
 ```
+`stamps`はイベントリファレンスの情報に加えて、それぞれの要素に`stampName`というスタンプ名が入っているフィールドが追加されています  
+
 `res.user`を参照するとダミーユーザーが含まれています  
 
 # コールバック関数の引数
