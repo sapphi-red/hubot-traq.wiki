@@ -10,7 +10,7 @@ robot.hear(/regexp/, res => {});
 ## `robot.hear`
 チャンネルやダイレクトメッセージのメッセージを受信します
 ### `res.message`
-```json
+```jsonc
 {
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
   "message": /* BotConsoleのイベントリファレンスと同様 */,
@@ -33,7 +33,7 @@ hubotの仕様で正規表現で`^`は使用できません
 ## `robot.topic`
 トピックの変更を受信します
 ### `res.message`
-```json
+```jsonc
 {
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
   "channel": /* BotConsoleのイベントリファレンスと同様 */,
@@ -46,7 +46,7 @@ hubotの仕様で正規表現で`^`は使用できません
 チャンネルの作成、ユーザーの作成などを受信します
 ### `res.message`
 #### チャンネル作成時
-```json
+```jsonc
 {
   "type": "ChannelCreated",
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
@@ -54,7 +54,7 @@ hubotの仕様で正規表現で`^`は使用できません
 }
 ```
 #### ユーザー作成時
-```json
+```jsonc
 {
   "type": "UserCreated",
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
@@ -64,7 +64,7 @@ hubotの仕様で正規表現で`^`は使用できません
 `res.user`を参照すると`room: {type: none}`が含まれています  
 
 #### スタンプ作成時
-```json
+```jsonc
 {
   "type": "StampCreated",
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
@@ -77,7 +77,7 @@ hubotの仕様で正規表現で`^`は使用できません
 `res.user`を参照すると`room: {type: none}`が含まれています  
 
 #### BOTにタグが追加された時
-```json
+```jsonc
 {
   "type": "TagAdded",
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
@@ -88,7 +88,7 @@ hubotの仕様で正規表現で`^`は使用できません
 `res.user`を参照するとダミーユーザーが含まれています  
 
 #### BOTにタグが削除された時
-```json
+```jsonc
 {
   "type": "TagRemoved",
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
@@ -99,7 +99,7 @@ hubotの仕様で正規表現で`^`は使用できません
 `res.user`を参照するとダミーユーザーが含まれています  
 
 #### BOTがチャンネルに参加した時
-```json
+```jsonc
 {
   "type": "Joined",
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
@@ -109,7 +109,7 @@ hubotの仕様で正規表現で`^`は使用できません
 `res.user`を参照するとダミーユーザーが含まれています  
 
 #### BOTがチャンネルから退出した時
-```json
+```jsonc
 {
   "type": "Left",
   "eventTime": /* BotConsoleのイベントリファレンスと同様 */,
@@ -119,7 +119,7 @@ hubotの仕様で正規表現で`^`は使用できません
 `res.user`を参照するとダミーユーザーが含まれています  
 
 #### BOTが投稿したメッセージに押されているスタンプが変化した時
-```json
+```jsonc
 {
   "type": "BotMessageStampsUpdated",
   "messageId": /* BotConsoleのイベントリファレンスと同様 */,
