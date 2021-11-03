@@ -220,3 +220,27 @@ topic-name
 hogera
 ```
 に変更します
+
+# WebSocketにおけるコマンドの送信
+WebSocketモードではコマンドが送信できます  
+参考: https://apis.trap.jp/#/bot/connectBotWS
+
+## `rtcstate`コマンド
+
+### 例1
+```js
+robot.emit('send-rtcstate', {
+  channelId: 'CHANNEL_ID',
+  states: {
+    SESSION_ID1: 'STATE1',
+    SESSION_ID2: 'STATE2'
+  }
+})
+```
+`rtcstate:CHANNEL_ID:STATE1:SESSION_ID1:STATE2:SESSION_ID2`が送信されます
+
+### 例2
+```js
+robot.emit('send-rtcstate', null)
+```
+`rtcstate:null`が送信されます
